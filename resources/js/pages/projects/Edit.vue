@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Form, Head, Link, router } from '@inertiajs/vue3';
+import { ref } from 'vue';
 
 import type { BaseMeasurement } from '@/types/measurement';
 
@@ -22,6 +23,7 @@ interface EditableProject {
 }
 
 const props = defineProps<{ project: EditableProject; measurements: BaseMeasurement[] }>();
+const comment = ref(props.project.comment);
 
 function deleteProject(): void {
     if (!confirm(`Projekt "${props.project.name}" wirklich löschen?`)) {
@@ -74,9 +76,12 @@ function deleteProject(): void {
 
             <label class="grid gap-1 text-sm font-semibold text-slate-700">
                 Kommentar
-                <textarea name="comment" rows="4" class="rounded-md border-slate-300 px-3 py-2">{{
-                    project.comment
-                }}</textarea>
+                <textarea
+                    v-model="comment"
+                    name="comment"
+                    rows="4"
+                    class="rounded-md border-slate-300 px-3 py-2"
+                />
             </label>
 
             <div class="grid gap-4 md:grid-cols-2">
