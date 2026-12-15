@@ -220,6 +220,30 @@ describe('Single project page', function () {
             );
     });
 
+    it('renders the project page with points but zero measurements', function () {
+        /** @var TestCase $this */
+        $project = Project::factory()->createOne();
+        $point = Point::factory()->createOne([
+            'project_id' => $project->id,
+            'is_visible' => true,
+        ]);
+
+        $role = Role::factory()->createOne(['can_view_detailed_data' => true]);
+        /** @var User $user */
+        $user = User::factory()->createOne(['role_id' => $role->id]);
+        $project->users()->attach($user->id);
+
+        $response = $this->actingAs($user)->get(route('project', $project));
+
+        $response->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Project')
+                ->where('measurements', [])
+                ->where('points.0.id', $point->id)
+                ->where('mapDisplacements', [])
+                ->where('chartDisplacements', []));
+    });
+
     /**
      * Claude Sonnet 4.6, 2026-02-22
      * "Add a test to verify that users can't access projects they are not a member of."

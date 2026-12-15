@@ -4,11 +4,23 @@ import type { User } from '@/types/user';
 
 import DetailRow from '@/components/ui/DetailRow.vue';
 import { formatDate } from '@/utils/date';
+import { Link, router } from '@inertiajs/vue3';
+import { Pencil, Trash2 } from '@lucide/vue';
+import { deleteMethod, edit } from '@/actions/App/Http/Controllers/ProjectManagementController';
 
-defineProps<{
+const props = defineProps<{
     project: ProjectDetails;
     contactPersons: User[];
+    canManageProjects?: boolean;
 }>();
+
+function deleteProject(): void {
+    if (!confirm(`Projekt "${props.project.name}" wirklich löschen?`)) {
+        return;
+    }
+
+    router.delete(deleteMethod.url({ project: props.project.id }));
+}
 </script>
 
 <template>
@@ -46,6 +58,26 @@ defineProps<{
                     </DetailRow>
                 </tbody>
             </table>
+
+            <div v-if="canManageProjects" class="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-4">
+                <Link
+                    :href="edit(project.id)"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    :title="`Projekt ${project.name} bearbeiten`"
+                    :aria-label="`Projekt ${project.name} bearbeiten`"
+                >
+                    <Pencil class="h-5 w-5" aria-hidden="true" />
+                </Link>
+                <button
+                    type="button"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-md text-red-600 hover:bg-red-50 hover:text-red-800"
+                    :title="`Projekt ${project.name} löschen`"
+                    :aria-label="`Projekt ${project.name} löschen`"
+                    @click="deleteProject"
+                >
+                    <Trash2 class="h-5 w-5" aria-hidden="true" />
+                </button>
+            </div>
         </div>
     </section>
 </template>

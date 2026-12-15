@@ -20,7 +20,19 @@ class ProjectManagementController extends Controller
     // POST /projects
     public function store(StoreProjectRequest $request): RedirectResponse
     {
-        abort(501, 'Not Implemented');
+        $project = Project::create([
+            ...$request->validated(),
+            'comment' => $request->validated('comment') ?? '',
+            'measurement_interval' => $request->validated('measurement_interval') ?? '',
+            'movement_magnitude' => $request->validated('movement_magnitude') ?? '',
+        ]);
+
+        $project->users()->attach($request->user()->id, [
+            'is_contact_person' => true,
+            'is_favorite' => false,
+        ]);
+
+        return redirect()->route('project', $project);
     }
 
     // GET /projects/{project}/edit
@@ -53,7 +65,14 @@ class ProjectManagementController extends Controller
     // PUT /projects/{project}
     public function update(UpdateProjectRequest $request, Project $project): RedirectResponse
     {
-        abort(501, 'Not Implemented');
+        $project->update([
+            ...$request->validated(),
+            'comment' => $request->validated('comment') ?? '',
+            'measurement_interval' => $request->validated('measurement_interval') ?? '',
+            'movement_magnitude' => $request->validated('movement_magnitude') ?? '',
+        ]);
+
+        return redirect()->route('project', $project);
     }
 
     // DELETE /projects/{project}

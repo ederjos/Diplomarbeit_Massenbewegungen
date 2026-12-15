@@ -32,6 +32,9 @@ class AdminController extends Controller
             'roles' => Role::query()
                 ->orderBy('name', 'asc')
                 ->get(['id', 'name']),
+            'projects' => Project::query()
+                ->orderBy('name', 'asc')
+                ->get(['id', 'name', 'is_active']),
         ]);
     }
 

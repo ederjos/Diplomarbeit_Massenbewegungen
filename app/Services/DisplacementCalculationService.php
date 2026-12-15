@@ -174,9 +174,10 @@ class DisplacementCalculationService
         // Attach to each point so the resource can use them
         foreach ($visiblePoints as $point) {
             $mvs = $allMvs->get($point->id);
-            // Not really less efficient than doing unique after getting
-            $point->preloadedFirstMv = $mvs->first();
-            $point->preloadedLastMv = $mvs->last();
+
+            // A point can remain while all of its measurement epochs and values were deleted.
+            $point->preloadedFirstMv = $mvs?->first();
+            $point->preloadedLastMv = $mvs?->last();
         }
     }
 

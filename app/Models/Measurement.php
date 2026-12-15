@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Measurement extends Model
@@ -53,5 +54,21 @@ class Measurement extends Model
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class);
+    }
+
+    /**
+     * The users that belong to the measurement.
+     */
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'measurement_values');
+    }
+
+    /**
+     * The points associated with the measurement.
+     */
+    public function points(): BelongsToMany
+    {
+        return $this->belongsToMany(Point::class, 'measurement_values', 'measurement_id', 'point_id');
     }
 }

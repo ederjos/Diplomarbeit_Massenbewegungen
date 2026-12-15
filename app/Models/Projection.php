@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * A Projection defines a normalized axis (ax, ay) for projecting
@@ -24,11 +24,11 @@ class Projection extends Model
     ];
 
     /**
-     * Get the point associated with this projection.
+     * Get the points associated with this projection.
      */
-    public function point(): HasOne
+    public function points(): HasMany
     {
-        return $this->hasOne(Point::class);
+        return $this->hasMany(Point::class);
     }
 
     /**

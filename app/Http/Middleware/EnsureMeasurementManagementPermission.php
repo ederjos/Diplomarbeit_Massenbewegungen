@@ -13,7 +13,7 @@ class EnsureMeasurementManagementPermission
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->user()?->role?->can_manage_measurements) {
+        if (! $request->user()?->role?->is_admin && ! $request->user()?->role?->can_manage_measurements) {
             abort(403); // Forbidden
         }
 

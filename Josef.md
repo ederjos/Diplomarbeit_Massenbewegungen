@@ -103,15 +103,12 @@ Und soll es auch einen Logout über OIDC geben? Weil aktuell ist kein Logout imp
 
 ### todo
 
-- punkt bearbeiten (projektion, is-visible, measurement löschen, punkt löschen) darf nur admin
-- addition (evt aus Messepoche)
-- messung bearbeiten
-- kommentare
 - erm (neue Rollen-Berechtigung) aktualisieren
+- oidc implementierung
 
 ### Fragen
 
-- Kommentare: Name von Autor angeben? Und auch letzter bearbeitender User (evt Admin)
+- Kommentare: Name von Autor angeben? Und auch letzter bearbeitender User (evt Admin); max 5000 Zeichen ok?
 - Wenn bei der aktuellen Epoche keine Kommentare sind, die von der vorherigen anzeigen?
 
 ### n2h

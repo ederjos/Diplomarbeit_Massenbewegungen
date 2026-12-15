@@ -110,3 +110,27 @@ test('plural label used for multiple contact persons', () => {
     });
     expect(wrapper.text()).toContain('Ansprechpersonen');
 });
+
+test('project management icon actions are shown only for project managers', () => {
+    const managerWrapper = mount(DetailsTab, {
+        props: {
+            project,
+            contactPersons,
+            canManageProjects: true,
+        },
+    });
+
+    expect(managerWrapper.find('[aria-label="Projekt Project 1 bearbeiten"]').exists()).toBe(true);
+    expect(managerWrapper.find('[aria-label="Projekt Project 1 löschen"]').exists()).toBe(true);
+
+    const guestWrapper = mount(DetailsTab, {
+        props: {
+            project,
+            contactPersons,
+            canManageProjects: false,
+        },
+    });
+
+    expect(guestWrapper.find('[aria-label="Projekt Project 1 bearbeiten"]').exists()).toBe(false);
+    expect(guestWrapper.find('[aria-label="Projekt Project 1 löschen"]').exists()).toBe(false);
+});

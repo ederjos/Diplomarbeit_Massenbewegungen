@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\MeasurementManagementController;
+use App\Http\Controllers\PointManagementController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectManagementController;
 use App\Http\Controllers\RegistrationRequestController;
@@ -50,12 +51,40 @@ Route::middleware('auth')->group(function () {
 
         Route::middleware(EnsureMeasurementManagementPermission::class)->group(function () {
             Route::get('/projects/{project}/measurements/manage', [MeasurementManagementController::class, 'manage'])->name('project.measurements.manage');
-            Route::put('/projects/{project}/measurements', [MeasurementManagementController::class, 'sync'])->name('project.measurements.sync');
+            Route::post('/projects/{project}/measurements', [MeasurementManagementController::class, 'store'])->name('project.measurements.store');
+            Route::get('/projects/{project}/measurements/{measurement}/manage', [MeasurementManagementController::class, 'edit'])
+                ->scopeBindings()
+                ->name('project.measurements.edit');
+            Route::put('/projects/{project}/measurements/{measurement}', [MeasurementManagementController::class, 'sync'])
+                ->scopeBindings()
+                ->name('project.measurements.sync');
+            Route::get('/projects/{project}/measurements/{measurement}/points/{point}/addition', [MeasurementManagementController::class, 'editAddition'])
+                ->scopeBindings()
+                ->name('project.measurements.points.addition.edit');
+            Route::put('/projects/{project}/measurements/{measurement}/points/{point}/addition', [MeasurementManagementController::class, 'updateAddition'])
+                ->scopeBindings()
+                ->name('project.measurements.points.addition.update');
+            Route::delete('/projects/{project}/measurements/{measurement}', [MeasurementManagementController::class, 'destroy'])
+                ->scopeBindings()
+                ->name('project.measurements.destroy');
+        });
+
+        Route::middleware(EnsureAdminPermissions::class)->group(function () {
+            Route::get('/projects/{project}/points/manage', [PointManagementController::class, 'manage'])->name('project.points.manage');
+            Route::put('/projects/{project}/points/{point}', [PointManagementController::class, 'update'])
+                ->scopeBindings()
+                ->name('project.points.update');
+            Route::delete('/projects/{project}/points/{point}', [PointManagementController::class, 'destroy'])
+                ->scopeBindings()
+                ->name('project.points.destroy');
         });
 
     });
 
     Route::middleware(EnsureAdminPermissions::class)->group(function () {
+        Route::post('/projections', [PointManagementController::class, 'storeProjection'])->name('projections.store');
+        Route::put('/projections/{projection}', [PointManagementController::class, 'updateProjection'])->name('projections.update');
+        Route::delete('/projections/{projection}', [PointManagementController::class, 'destroyProjection'])->name('projections.destroy');
         Route::get('/admin', [AdminController::class, 'index'])->name('admin');
         Route::get('/projects/{project}/measurements/import', [AdminController::class, 'createMeasurementImport'])->name('project.measurements.import.create');
         Route::post('/projects/{project}/measurements/import', [AdminController::class, 'storeMeasurementImport'])->name('project.measurements.import.store');

@@ -17,12 +17,17 @@ describe('Admin controller', function () {
         $role = Role::factory()->createOne(['is_admin' => true]);
         /** @var User $admin */
         $admin = User::factory()->createOne(['role_id' => $role->id]);
+        $project = Project::factory()->createOne(['name' => 'Admin Project', 'is_active' => true]);
 
         $response = $this->actingAs($admin)->get(route('admin'));
 
         $response->assertOk()
             ->assertInertia(
-                fn (Assert $page) => $page->component('Admin')
+                fn (Assert $page) => $page
+                    ->component('Admin')
+                    ->where('projects.0.id', $project->id)
+                    ->where('projects.0.name', 'Admin Project')
+                    ->where('projects.0.is_active', true)
             );
     });
 

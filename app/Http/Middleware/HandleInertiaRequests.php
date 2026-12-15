@@ -48,7 +48,7 @@ class HandleInertiaRequests extends Middleware
                         'isAdmin' => $userRole->is_admin,
                         'canViewDetailedData' => $userRole->is_admin || $userRole->can_view_detailed_data,
                         'canManageProjects' => $userRole->can_manage_projects,
-                        'canManageMeasurements' => $userRole->can_manage_measurements,
+                        'canManageMeasurements' => $userRole->is_admin || $userRole->can_manage_measurements,
                         'canComment' => $userRole->can_comment,
                     ],
                 ] : null,

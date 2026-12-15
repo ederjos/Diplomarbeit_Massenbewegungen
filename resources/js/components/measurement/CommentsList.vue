@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useForm, usePage } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import type { Measurement } from '@/types/measurement';
 
@@ -39,6 +39,29 @@ const selectedComparisonMeasurement = computed(() => {
     }
 
     return props.measurements.find((measurement) => measurement.id === props.comparisonId) ?? null;
+});
+
+const showPreviousComments = ref(false);
+
+const previousComments = computed(() => {
+    const selectedIndex = props.measurements.findIndex(
+        (measurement) => measurement.id === props.comparisonId,
+    );
+
+    if (selectedIndex < 1) {
+        return [];
+    }
+
+    return props.measurements
+        .slice(0, selectedIndex)
+        .flatMap((measurement) =>
+            measurement.comments.map((comment) => ({
+                ...comment,
+                measurementId: measurement.id,
+                measurementName: measurement.name,
+                measurementDatetime: measurement.datetime,
+            })),
+        );
 });
 
 function submitCreate(): void {
@@ -102,6 +125,10 @@ function deleteComment(commentId: number): void {
         }),
     );
 }
+
+watch(() => props.comparisonId, () => {
+    showPreviousComments.value = false;
+});
 </script>
 
 <template>
@@ -241,6 +268,60 @@ function deleteComment(commentId: number): void {
                     </div>
                 </template>
             </article>
+        </div>
+
+        <div v-if="previousComments.length > 0" class="mt-8">
+            <button
+                v-if="!showPreviousComments"
+                type="button"
+                class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                @click="showPreviousComments = true"
+            >
+                Kommentare aus vorherigen Messepochen laden
+            </button>
+
+            <template v-else>
+                <div class="mb-4 flex items-center justify-between gap-3">
+                    <h3 class="text-lg font-semibold text-slate-700">Kommentare aus vorherigen Epochen</h3>
+                    <button type="button" class="text-sm font-semibold text-slate-600 hover:text-slate-900" @click="showPreviousComments = false">
+                        Ausblenden
+                    </button>
+                </div>
+                <div class="space-y-4">
+                    <article
+                        v-for="comment in previousComments"
+                        :key="comment.id"
+                        class="rounded-md border border-slate-200 bg-slate-50 p-4"
+                    >
+                        <p class="mb-2 text-sm font-semibold text-slate-700">
+                            {{ comment.measurementName }} ({{ formatDate(comment.measurementDatetime) }})
+                        </p>
+                        <p class="mb-3 whitespace-pre-wrap text-slate-800">{{ comment.content }}</p>
+                        <div class="grid gap-1 text-sm text-slate-600 md:grid-cols-2">
+                            <p>
+                                <span class="font-semibold text-slate-700">Erstellt:</span>
+                                {{ formatDate(comment.createdDatetime, false) }}
+                            </p>
+                            <p v-if="comment.lastEditedDatetime">
+                                <span class="font-semibold text-slate-700">Zuletzt bearbeitet:</span>
+                                {{ formatDate(comment.lastEditedDatetime, false) }}
+                            </p>
+                            <p v-if="comment.lastEditor">
+                                <span class="font-semibold text-slate-700">Bearbeitet von:</span>
+                                {{ comment.lastEditor.name }}
+                            </p>
+                            <p>
+                                <span class="font-semibold text-slate-700">Autor:</span>
+                                {{ comment.user.name }}
+                            </p>
+                            <p>
+                                <span class="font-semibold text-slate-700">Rolle:</span>
+                                {{ comment.user.role.name }}
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </template>
         </div>
     </template>
 </template>

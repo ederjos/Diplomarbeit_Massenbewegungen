@@ -124,3 +124,31 @@ test('hides the create form until the add button is clicked', async () => {
 
     expect(wrapper.find('#new-comment').exists()).toBe(true);
 });
+
+test('loads comments from previous measurements only after button click', async () => {
+    const previous = makeMeasurementWithComments();
+    const current = makeMeasurementWithoutComments();
+    current.id = 2;
+    current.name = 'Current Measurement';
+
+    const wrapper = mount(CommentsList, {
+        props: {
+            projectId: 1,
+            measurements: [previous, current],
+            comparisonId: 2,
+        },
+    });
+
+    expect(wrapper.text()).not.toContain('Erstellt:');
+
+    const previousButton = wrapper
+        .findAll('button')
+        .find((button) => button.text().includes('Kommentare aus vorherigen Messepochen laden'));
+
+    expect(previousButton).toBeDefined();
+    await previousButton!.trigger('click');
+
+    expect(wrapper.text()).toContain('Kommentare aus vorherigen Epochen');
+    expect(wrapper.text()).toContain('Test Measurement');
+    expect(wrapper.text()).toContain('First comment');
+});

@@ -60,6 +60,8 @@ export interface Comment {
     lastEditor: User | null;
     canEdit: boolean;
     canDelete: boolean;
+    measurementName?: string;
+    measurementDatetime?: string;
 }
 
 export interface BaseMeasurement {
