@@ -7,8 +7,8 @@ import type { ProjectDetails } from '@/types/project';
 import type { User } from '@/types/user';
 
 import { createMeasurementExport, createMeasurementImport } from '@/actions/App/Http/Controllers/AdminController';
-import { manage as managePoints } from '@/actions/App/Http/Controllers/PointManagementController';
 import { manage as manageMeasurements } from '@/actions/App/Http/Controllers/MeasurementManagementController';
+import { manage as managePoints } from '@/actions/App/Http/Controllers/PointManagementController';
 import DetailsTab from '@/components/project/DetailsTab.vue';
 import ResultsTab from '@/components/project/ResultsTab.vue';
 import TabSwitcher from '@/components/ui/TabSwitcher.vue';

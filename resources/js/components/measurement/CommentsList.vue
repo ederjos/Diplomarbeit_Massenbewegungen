@@ -44,24 +44,20 @@ const selectedComparisonMeasurement = computed(() => {
 const showPreviousComments = ref(false);
 
 const previousComments = computed(() => {
-    const selectedIndex = props.measurements.findIndex(
-        (measurement) => measurement.id === props.comparisonId,
-    );
+    const selectedIndex = props.measurements.findIndex((measurement) => measurement.id === props.comparisonId);
 
     if (selectedIndex < 1) {
         return [];
     }
 
-    return props.measurements
-        .slice(0, selectedIndex)
-        .flatMap((measurement) =>
-            measurement.comments.map((comment) => ({
-                ...comment,
-                measurementId: measurement.id,
-                measurementName: measurement.name,
-                measurementDatetime: measurement.datetime,
-            })),
-        );
+    return props.measurements.slice(0, selectedIndex).flatMap((measurement) =>
+        measurement.comments.map((comment) => ({
+            ...comment,
+            measurementId: measurement.id,
+            measurementName: measurement.name,
+            measurementDatetime: measurement.datetime,
+        })),
+    );
 });
 
 function submitCreate(): void {
@@ -126,9 +122,12 @@ function deleteComment(commentId: number): void {
     );
 }
 
-watch(() => props.comparisonId, () => {
-    showPreviousComments.value = false;
-});
+watch(
+    () => props.comparisonId,
+    () => {
+        showPreviousComments.value = false;
+    },
+);
 </script>
 
 <template>
@@ -283,7 +282,11 @@ watch(() => props.comparisonId, () => {
             <template v-else>
                 <div class="mb-4 flex items-center justify-between gap-3">
                     <h3 class="text-lg font-semibold text-slate-700">Kommentare aus vorherigen Epochen</h3>
-                    <button type="button" class="text-sm font-semibold text-slate-600 hover:text-slate-900" @click="showPreviousComments = false">
+                    <button
+                        type="button"
+                        class="text-sm font-semibold text-slate-600 hover:text-slate-900"
+                        @click="showPreviousComments = false"
+                    >
                         Ausblenden
                     </button>
                 </div>

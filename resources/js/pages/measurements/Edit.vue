@@ -125,10 +125,7 @@ function submitChanges(): void {
         return payload;
     });
 
-    form.submit(
-        sync({ project: props.project.id, measurement: props.measurement.id }),
-        { preserveScroll: true },
-    );
+    form.submit(sync({ project: props.project.id, measurement: props.measurement.id }), { preserveScroll: true });
 }
 </script>
 
@@ -146,11 +143,17 @@ function submitChanges(): void {
             </Link>
         </header>
 
-        <form @submit.prevent="submitChanges" class="space-y-6">
+        <form class="space-y-6" @submit.prevent="submitChanges">
             <section class="grid gap-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-2">
                 <label class="grid gap-1 text-sm font-medium text-slate-700">
                     Name
-                    <input v-model="name" name="name" required maxlength="255" class="rounded-md border-slate-300 px-3 py-2" />
+                    <input
+                        v-model="name"
+                        name="name"
+                        required
+                        maxlength="255"
+                        class="rounded-md border-slate-300 px-3 py-2"
+                    />
                     <span v-if="form.errors.name" class="text-red-700">{{ form.errors.name }}</span>
                 </label>
                 <label class="grid gap-1 text-sm font-medium text-slate-700">
@@ -162,7 +165,9 @@ function submitChanges(): void {
                         required
                         class="rounded-md border-slate-300 px-3 py-2"
                     />
-                    <span v-if="form.errors.measurement_datetime" class="text-red-700">{{ form.errors.measurement_datetime }}</span>
+                    <span v-if="form.errors.measurement_datetime" class="text-red-700">{{
+                        form.errors.measurement_datetime
+                    }}</span>
                 </label>
             </section>
 
@@ -189,7 +194,10 @@ function submitChanges(): void {
                     </div>
                 </div>
 
-                <p v-if="values.length === 0" class="rounded-lg border border-dashed border-slate-300 py-8 text-center text-slate-600">
+                <p
+                    v-if="values.length === 0"
+                    class="rounded-lg border border-dashed border-slate-300 py-8 text-center text-slate-600"
+                >
                     Diese Messepoche hat noch keine Messwerte.
                 </p>
 
@@ -210,30 +218,72 @@ function submitChanges(): void {
                                 class="rounded-md border-slate-300 px-2 py-2"
                                 placeholder="Punktname"
                             />
-                            <input v-else :value="value.pointName" disabled class="rounded-md border-slate-200 bg-slate-50 px-2 py-2" />
-                            <input v-if="value.pointId !== null" type="hidden" :name="`values[${index}][point_id]`" :value="value.pointId" />
+                            <input
+                                v-else
+                                :value="value.pointName"
+                                disabled
+                                class="rounded-md border-slate-200 bg-slate-50 px-2 py-2"
+                            />
+                            <input
+                                v-if="value.pointId !== null"
+                                type="hidden"
+                                :name="`values[${index}][point_id]`"
+                                :value="value.pointId"
+                            />
                         </label>
                         <label class="grid gap-1 text-sm font-medium text-slate-700">
                             X
-                            <input v-model.number="value.x" :name="`values[${index}][x]`" type="number" step="any" required class="rounded-md border-slate-300 px-2 py-2" />
+                            <input
+                                v-model.number="value.x"
+                                :name="`values[${index}][x]`"
+                                type="number"
+                                step="any"
+                                required
+                                class="rounded-md border-slate-300 px-2 py-2"
+                            />
                         </label>
                         <label class="grid gap-1 text-sm font-medium text-slate-700">
                             Y
-                            <input v-model.number="value.y" :name="`values[${index}][y]`" type="number" step="any" required class="rounded-md border-slate-300 px-2 py-2" />
+                            <input
+                                v-model.number="value.y"
+                                :name="`values[${index}][y]`"
+                                type="number"
+                                step="any"
+                                required
+                                class="rounded-md border-slate-300 px-2 py-2"
+                            />
                         </label>
                         <label class="grid gap-1 text-sm font-medium text-slate-700">
                             Z
-                            <input v-model.number="value.z" :name="`values[${index}][z]`" type="number" step="any" required class="rounded-md border-slate-300 px-2 py-2" />
+                            <input
+                                v-model.number="value.z"
+                                :name="`values[${index}][z]`"
+                                type="number"
+                                step="any"
+                                required
+                                class="rounded-md border-slate-300 px-2 py-2"
+                            />
                         </label>
                         <div v-if="value.id !== null && value.pointId !== null" class="grid content-end">
                             <Link
-                                :href="editAddition.url({ project: project.id, measurement: measurement.id, point: value.pointId })"
+                                :href="
+                                    editAddition.url({
+                                        project: project.id,
+                                        measurement: measurement.id,
+                                        point: value.pointId,
+                                    })
+                                "
                                 class="rounded-md border border-slate-300 px-3 py-2 text-center text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
                             >
                                 Addition verwalten
                             </Link>
                         </div>
-                        <input v-if="value.id !== null" type="hidden" :name="`values[${index}][id]`" :value="value.id" />
+                        <input
+                            v-if="value.id !== null"
+                            type="hidden"
+                            :name="`values[${index}][id]`"
+                            :value="value.id"
+                        />
                         <button
                             type="button"
                             class="self-end rounded-md px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
@@ -250,7 +300,10 @@ function submitChanges(): void {
             <p v-if="form.errors.values" class="text-sm text-red-700">{{ form.errors.values }}</p>
 
             <div class="flex justify-end gap-3">
-                <Link :href="manage(project.id)" class="rounded-md px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100">
+                <Link
+                    :href="manage(project.id)"
+                    class="rounded-md px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
+                >
                     Abbrechen
                 </Link>
                 <button

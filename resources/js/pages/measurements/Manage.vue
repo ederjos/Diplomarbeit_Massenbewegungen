@@ -45,9 +45,9 @@ function deleteMeasurement(measurement: ManagedMeasurement): void {
         <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
             <h2 class="mb-4 text-lg font-semibold text-slate-800">Neue Messepoche</h2>
             <Form
+                v-slot="{ processing, errors }"
                 :action="store.url({ project: project.id })"
                 method="post"
-                v-slot="{ processing, errors }"
                 class="grid gap-4 md:grid-cols-[1fr_14rem_auto] md:items-end"
             >
                 <label class="grid gap-1 text-sm font-medium text-slate-700">
@@ -63,7 +63,9 @@ function deleteMeasurement(measurement: ManagedMeasurement): void {
                         required
                         class="rounded-md border-slate-300 px-3 py-2"
                     />
-                    <span v-if="errors.measurement_datetime" class="text-red-700">{{ errors.measurement_datetime }}</span>
+                    <span v-if="errors.measurement_datetime" class="text-red-700">{{
+                        errors.measurement_datetime
+                    }}</span>
                 </label>
                 <button
                     type="submit"

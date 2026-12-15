@@ -4,8 +4,11 @@ import { Head, Link } from '@inertiajs/vue3';
 import type { RegistrationRequest } from '@/types/registrationRequest';
 import type { Role } from '@/types/user';
 
+import {
+    create as createProject,
+    edit as editProject,
+} from '@/actions/App/Http/Controllers/ProjectManagementController';
 import RegistrationRequestCard from '@/components/admin/RegistrationRequestCard.vue';
-import { create as createProject, edit as editProject } from '@/actions/App/Http/Controllers/ProjectManagementController';
 
 interface ManagedProject {
     id: number;
@@ -80,7 +83,11 @@ defineProps<{
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="project in projects" :key="project.id" class="border-b border-gray-100 last:border-0">
+                        <tr
+                            v-for="project in projects"
+                            :key="project.id"
+                            class="border-b border-gray-100 last:border-0"
+                        >
                             <th scope="row" class="px-4 py-3 text-gray-900">{{ project.name }}</th>
                             <td class="px-4 py-3 text-sm text-gray-600">
                                 {{ project.is_active ? 'Aktiv' : 'Inaktiv' }}

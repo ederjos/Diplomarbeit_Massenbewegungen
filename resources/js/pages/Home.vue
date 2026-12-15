@@ -4,10 +4,10 @@ import { computed, ref } from 'vue';
 
 import type { ProjectOverview } from '@/types/project';
 
+import { create } from '@/actions/App/Http/Controllers/ProjectManagementController';
 import OverviewTable from '@/components/project/OverviewTable.vue';
 import AppToggle from '@/components/ui/AppToggle.vue';
 import { useSortableData } from '@/composables/useSortableData';
-import { create } from '@/actions/App/Http/Controllers/ProjectManagementController';
 
 // Get data directly from inertia without an additional API call
 const props = defineProps<{

@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import { Link, router } from '@inertiajs/vue3';
+import { Pencil, Trash2 } from '@lucide/vue';
+
 import type { ProjectDetails } from '@/types/project';
 import type { User } from '@/types/user';
 
+import { deleteMethod, edit } from '@/actions/App/Http/Controllers/ProjectManagementController';
 import DetailRow from '@/components/ui/DetailRow.vue';
 import { formatDate } from '@/utils/date';
-import { Link, router } from '@inertiajs/vue3';
-import { Pencil, Trash2 } from '@lucide/vue';
-import { deleteMethod, edit } from '@/actions/App/Http/Controllers/ProjectManagementController';
 
 const props = defineProps<{
     project: ProjectDetails;

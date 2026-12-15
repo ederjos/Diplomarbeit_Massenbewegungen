@@ -79,9 +79,9 @@ function deleteProjection(projection: ProjectionOption): void {
                         </th>
                         <td class="px-3 py-4">
                             <Form
+                                v-slot="{ processing }"
                                 :action="update.url({ project: project.id, point: point.id })"
                                 method="put"
-                                v-slot="{ processing }"
                                 class="flex flex-wrap items-end gap-3"
                             >
                                 <label class="grid gap-1 text-sm text-slate-700">
@@ -102,8 +102,13 @@ function deleteProjection(projection: ProjectionOption): void {
                                         class="min-w-48 rounded border-slate-300 px-2 py-1.5"
                                     >
                                         <option value="">Keine Projektion</option>
-                                        <option v-for="projection in projections" :key="projection.id" :value="projection.id">
-                                            #{{ projection.id }} ({{ projection.ax.toFixed(3) }}, {{ projection.ay.toFixed(3) }})
+                                        <option
+                                            v-for="projection in projections"
+                                            :key="projection.id"
+                                            :value="projection.id"
+                                        >
+                                            #{{ projection.id }} ({{ projection.ax.toFixed(3) }},
+                                            {{ projection.ay.toFixed(3) }})
                                         </option>
                                     </select>
                                 </label>
@@ -145,20 +150,36 @@ function deleteProjection(projection: ProjectionOption): void {
             <h2 class="text-lg font-semibold text-slate-800">Projektionen verwalten</h2>
 
             <Form
+                v-slot="{ processing, errors }"
                 :action="storeProjection.url()"
                 method="post"
-                v-slot="{ processing, errors }"
                 class="flex flex-wrap items-end gap-3"
             >
                 <label class="grid gap-1 text-sm text-slate-700">
                     ax
-                    <input name="ax" type="number" step="any" required class="w-32 rounded border-slate-300 px-2 py-1.5" />
+                    <input
+                        name="ax"
+                        type="number"
+                        step="any"
+                        required
+                        class="w-32 rounded border-slate-300 px-2 py-1.5"
+                    />
                 </label>
                 <label class="grid gap-1 text-sm text-slate-700">
                     ay
-                    <input name="ay" type="number" step="any" required class="w-32 rounded border-slate-300 px-2 py-1.5" />
+                    <input
+                        name="ay"
+                        type="number"
+                        step="any"
+                        required
+                        class="w-32 rounded border-slate-300 px-2 py-1.5"
+                    />
                 </label>
-                <button type="submit" :disabled="processing" class="rounded bg-indigo-700 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50">
+                <button
+                    type="submit"
+                    :disabled="processing"
+                    class="rounded bg-indigo-700 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+                >
                     Projektion erstellen
                 </button>
                 <p v-if="errors.ax || errors.ay" class="w-full text-sm text-red-700">
@@ -171,24 +192,46 @@ function deleteProjection(projection: ProjectionOption): void {
                 <Form
                     v-for="projection in projections"
                     :key="projection.id"
+                    v-slot="{ processing }"
                     :action="updateProjection.url({ projection: projection.id })"
                     method="put"
-                    v-slot="{ processing }"
                     class="flex flex-wrap items-end gap-3 rounded border border-slate-200 p-3"
                 >
                     <span class="min-w-16 text-sm font-semibold text-slate-700">#{{ projection.id }}</span>
                     <label class="grid gap-1 text-sm text-slate-700">
                         ax
-                        <input name="ax" type="number" step="any" required :value="projection.ax" class="w-32 rounded border-slate-300 px-2 py-1.5" />
+                        <input
+                            name="ax"
+                            type="number"
+                            step="any"
+                            required
+                            :value="projection.ax"
+                            class="w-32 rounded border-slate-300 px-2 py-1.5"
+                        />
                     </label>
                     <label class="grid gap-1 text-sm text-slate-700">
                         ay
-                        <input name="ay" type="number" step="any" required :value="projection.ay" class="w-32 rounded border-slate-300 px-2 py-1.5" />
+                        <input
+                            name="ay"
+                            type="number"
+                            step="any"
+                            required
+                            :value="projection.ay"
+                            class="w-32 rounded border-slate-300 px-2 py-1.5"
+                        />
                     </label>
-                    <button type="submit" :disabled="processing" class="rounded bg-indigo-700 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50">
+                    <button
+                        type="submit"
+                        :disabled="processing"
+                        class="rounded bg-indigo-700 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+                    >
                         Speichern
                     </button>
-                    <button type="button" class="text-sm font-semibold text-red-700 underline underline-offset-2" @click="deleteProjection(projection)">
+                    <button
+                        type="button"
+                        class="text-sm font-semibold text-red-700 underline underline-offset-2"
+                        @click="deleteProjection(projection)"
+                    >
                         Löschen
                     </button>
                 </Form>
